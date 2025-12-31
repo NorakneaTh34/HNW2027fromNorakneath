@@ -125,7 +125,7 @@
             },
             // ✍️ TEXT & FONTS
             text: {
-                signatureName: "TithNorakneath",
+                signatureName: "Norakneath",
                 subHeaderText: "Happy New Year 2026",
                 sigFont: "'Great Vibes', cursive"
             },
@@ -298,14 +298,12 @@
     </script>
 </body>
 </html> -->
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HAPPY NEW YEAR 2026</title>
+    <title>HAPPY NEW YEAR 2026 | Norakneath</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -337,7 +335,7 @@
             font-family: 'Kantumruy Pro', sans-serif;
             font-size: clamp(2.2rem, 5vw, 4rem);
             font-weight: 700;
-            text-shadow: 0 2px 15px rgba(255,255,255,0.3);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
             margin-bottom: 10px;
         }
 
@@ -365,13 +363,14 @@
         .wish-english { font-size: 0.9rem; line-height: 1.8; color: #444; margin-bottom: 40px; font-weight: 400; opacity: 0; transform: translateY(20px); }
         .sig-wrap { opacity: 0; transform: translateY(20px); }
 
+        /* Signature styling for Alex Brush */
         .signature { 
             font-family: 'Alex Brush', cursive; 
             font-size: 3.8rem; 
             font-weight: 400; 
             color: var(--navy-deep); 
             display: block;
-            margin-top: -5px;
+            margin-top: -5px; /* Adjusting for script font ascent */
         }
 
         .countdown-display { font-size: clamp(8rem, 25vw, 15rem); font-weight: 700; color: white; text-shadow: 0 10px 30px rgba(0,0,0,0.2); position: absolute; opacity: 0; }
@@ -380,19 +379,19 @@
 </head>
 <body>
 
-    <audio id="bg-music" loop><source src="1.mp3" type="audio/mpeg"></audio>
+    <audio id="bg-music" loop preload="auto"><source src="1.mp3" type="audio/mpeg"></audio>
     <canvas id="canvas-stage"></canvas>
 
     <div id="ui-layer">
         <div id="intro-stage" style="text-align: center;">
             <h1 class="khmer-greeting">អបអរសាទរឆ្នាំថ្មី ២០២៦</h1>
-            <p id="sub-header" style="letter-spacing: 4px; color: var(--navy-deep); font-weight: 600; text-transform: uppercase; font-size: 0.8rem;">GRAND CELEBRATION</p>
+            <p id="sub-header" style="letter-spacing: 4px; color: var(--navy-deep); font-weight: 600; text-transform: uppercase; font-size: 0.8rem;">Elegant Celebration</p>
             <button class="reveal-btn" onclick="sequence.start()">Reveal the Message</button>
         </div>
         <div id="countdown" class="countdown-display"></div>
         <div id="card" class="wishing-card">
             <h2 class="wish-khmer" id="txt1">សូមឱ្យឆ្នាំថ្មី ២០២៦ នាំមកនូវ<br>សិរីសួស្តី វិបុលសុខ និងជោគជ័យដ៏ឧត្តុង្គឧត្តម។</h2>
-            <p class="wish-english" id="txt2">Wishing you and your family a wonderful 2026. May it be a year of strength and wellness, filled with great joy and every success you’re reaching for.</p>
+            <p class="wish-english" id="txt2">May the year 2026 be a distinguished chapter of your life, filled with immense joy, exceptional health, and remarkable achievements for you and your family.</p>
             <div class="sig-wrap" id="txt3">
                 <span id="sig-from" style="font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px;">from</span>
                 <span class="signature" id="sig-name">Norakneath</span>
@@ -412,68 +411,31 @@
             },
             fireworks: {
                 palette: ['#EDA34B', '#34E6ED', '#2ECC71', '#C54A85', '#9B59B6', '#1ABC9C', '#FF00FF', '#0070FF', '#00FFC3', '#FF2D55', '#39FF14'],
-                launchDuration: 8000
+                launchDuration: 8000, 
+                particleCount: 777,
+                glowAmount: 25
             },
             text: {
                 signatureName: "Norakneath",
-                subHeaderText: "GRAND CELEBRATION" // MATCHES THE HTML
+                subHeaderText: "Happy New Year 2026",
+                sigFont: "'Alex Brush', cursive"
+            },
+            audio: {
+                musicVolume: 0.4,
+                chimeVolume: 0.6,
+                popVolume: 2.5
             }
         };
 
-        // --- SHAPE DEFINITIONS ---
-        const SHAPES = {
-            HEART: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                const x = 16 * Math.pow(Math.sin(t), 3);
-                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-                return { x: x * 0.45, y: y * 0.45 };
-            },
-            STAR: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                const r = 5 + 5 * Math.cos(5 * t);
-                return { x: r * Math.cos(t), y: r * Math.sin(t) };
-            },
-            RING: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                return { x: 8 * Math.cos(t), y: 8 * Math.sin(t) };
-            },
-            FLOWER: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                const r = 8 * Math.sin(6 * t);
-                return { x: r * Math.cos(t), y: r * Math.sin(t) };
-            },
-            SQUARE: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                const r = 8 / (Math.max(Math.abs(Math.cos(t)), Math.abs(Math.sin(t))));
-                return { x: r * Math.cos(t), y: r * Math.sin(t) };
-            },
-            SPIRAL: (i, count) => {
-                const t = (i / count) * Math.PI * 4;
-                const r = (i / count) * 10;
-                return { x: r * Math.cos(t), y: r * Math.sin(t) };
-            },
-            DIAMOND: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                const r = 8 / (Math.abs(Math.cos(t)) + Math.abs(Math.sin(t)));
-                return { x: r * Math.cos(t), y: r * Math.sin(t) };
-            },
-            CROSS: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                const r = Math.abs(Math.cos(t)) < 0.1 || Math.abs(Math.sin(t)) < 0.1 ? 11 : 0;
-                return { x: r * Math.cos(t), y: r * Math.sin(t) };
-            },
-            SMILE: (i, count) => {
-                const t = (i / count) * Math.PI * 2;
-                if (i < count * 0.7) return { x: 8 * Math.cos(t), y: 8 * Math.sin(t) };
-                if (i < count * 0.85) return { x: -3, y: -3 };
-                return { x: 3, y: -3 };
-            },
-            CROWN: (i, count) => {
-                const t = (i / count);
-                const x = (t - 0.5) * 16;
-                const y = Math.abs(x) < 2 ? -6 : (Math.abs(x) < 5 ? -3 : 0);
-                return { x, y: y - 2 };
-            }
+        const applyTheme = () => {
+            const r = document.documentElement.style;
+            r.setProperty('--bg-gold-metallic', SETTINGS.theme.goldDark);
+            r.setProperty('--bg-gold-pale', SETTINGS.theme.goldLight);
+            r.setProperty('--navy-deep', SETTINGS.theme.navy);
+            r.setProperty('--glass-bg', SETTINGS.theme.glass);
+            document.getElementById('sig-name').innerText = SETTINGS.text.signatureName;
+            document.getElementById('sub-header').innerText = SETTINGS.text.subHeaderText;
+            document.getElementById('sig-name').style.fontFamily = SETTINGS.text.sigFont;
         };
 
         const AudioSys = {
@@ -486,7 +448,7 @@
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
                 gain.gain.setValueAtTime(0, this.ctx.currentTime);
-                gain.gain.linearRampToValueAtTime(0.3, this.ctx.currentTime + 0.05);
+                gain.gain.linearRampToValueAtTime(SETTINGS.audio.chimeVolume, this.ctx.currentTime + 0.05);
                 gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + dur);
                 osc.connect(gain); gain.connect(this.ctx.destination);
                 osc.start(); osc.stop(this.ctx.currentTime + dur);
@@ -498,7 +460,7 @@
                 osc.type = 'sine'; 
                 osc.frequency.setValueAtTime(isGrand ? 80 : 120, this.ctx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.4);
-                gain.gain.setValueAtTime(isGrand ? 0.5 : 0.3, this.ctx.currentTime);
+                gain.gain.setValueAtTime(isGrand ? SETTINGS.audio.popVolume * 1.5 : SETTINGS.audio.popVolume, this.ctx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.4);
                 osc.connect(gain); gain.connect(this.ctx.destination);
                 osc.start(); osc.stop(this.ctx.currentTime + 0.4);
@@ -510,8 +472,10 @@
         let width, height, particles = [], rockets = [];
 
         function resize() { 
-            width = window.innerWidth; height = window.innerHeight; 
-            canvas.width = width; canvas.height = height; 
+            width = window.innerWidth; 
+            height = window.innerHeight; 
+            canvas.width = width; 
+            canvas.height = height; 
         }
         window.addEventListener('resize', resize);
         resize();
@@ -522,15 +486,20 @@
                 this.x = (width * 0.15) + (Math.random() * (width * 0.7));
                 this.y = height;
                 this.color = SETTINGS.fireworks.palette[Math.floor(Math.random() * SETTINGS.fireworks.palette.length)];
-                const targetY = height * (0.2 + Math.random() * 0.3); 
-                this.vy = -Math.sqrt(2 * 0.15 * (height - targetY)); 
                 
-                const shapeKeys = Object.keys(SHAPES);
-                this.shapeType = shapeKeys[Math.floor(Math.random() * shapeKeys.length)];
+                // Explode centered: between 25% and 55% height
+                const targetY = height * (0.25 + Math.random() * 0.3); 
+                const distance = height - targetY;
+                this.vy = -Math.sqrt(2 * 0.15 * distance); 
             }
             update() {
-                this.y += this.vy; this.vy += 0.15; 
-                if (this.vy >= 0) { this.explode(); AudioSys.fireworkPop(this.isGrand); return false; }
+                this.y += this.vy; 
+                this.vy += 0.15; 
+                if (this.vy >= 0) { 
+                    this.explode(); 
+                    AudioSys.fireworkPop(this.isGrand); 
+                    return false; 
+                }
                 return true;
             }
             draw() {
@@ -538,26 +507,25 @@
                 ctx.beginPath(); ctx.arc(this.x, this.y, this.isGrand ? 4 : 2, 0, Math.PI * 2); ctx.fill();
             }
             explode() {
-                const count = this.isGrand ? 400 : 180;
-                const shapeFn = SHAPES[this.shapeType];
+                const count = this.isGrand ? SETTINGS.fireworks.particleCount * 2.5 : SETTINGS.fireworks.particleCount;
                 for (let i = 0; i < count; i++) {
-                    const pos = shapeFn(i, count);
-                    particles.push(new Particle(this.x, this.y, this.color, pos.x, pos.y, this.isGrand));
+                    particles.push(new Particle(this.x, this.y, this.color, this.isGrand));
                 }
             }
         }
 
         class Particle {
-            constructor(x, y, color, vx, vy, isGrand) {
+            constructor(x, y, color, isGrand) {
                 this.x = x; this.y = y; this.color = color;
                 this.alpha = 1;
-                this.decay = Math.random() * 0.006 + (isGrand ? 0.003 : 0.01);
-                const power = isGrand ? 1.6 : 1.1;
-                this.vx = (vx + (Math.random()-0.5)*0.5) * power;
-                this.vy = (vy + (Math.random()-0.5)*0.5) * power;
+                this.decay = Math.random() * 0.01 + (isGrand ? 0.003 : 0.007);
+                let angle = Math.random() * Math.PI * 2;
+                let speed = Math.random() * (isGrand ? 12 : 7) + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
             }
             update() {
-                this.vx *= 0.95; this.vy *= 0.95; this.vy += 0.05;
+                this.vx *= 0.96; this.vy *= 0.96; this.vy += 0.1;
                 this.x += this.vx; this.y += this.vy;
                 this.alpha -= this.decay;
                 return this.alpha > 0;
@@ -566,9 +534,7 @@
                 ctx.save();
                 ctx.globalAlpha = this.alpha;
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = 8;
-                ctx.shadowColor = this.color;
-                ctx.beginPath(); ctx.arc(this.x, this.y, 1.8, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(this.x, this.y, 1.5, 0, Math.PI * 2); ctx.fill();
                 ctx.restore();
             }
         }
@@ -603,35 +569,48 @@
                         el.innerText = count;
                         gsap.fromTo(el, { scale: 0.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4 });
                         gsap.to(el, { scale: 2, opacity: 0, duration: 0.5, delay: 0.5 });
-                        count--; setTimeout(tick, 1000);
-                    } else { this.launchFinale(); }
+                        count--;
+                        setTimeout(tick, 1000);
+                    } else {
+                        this.launchFinale();
+                    }
                 };
                 tick();
             },
             launchFinale: function() {
+                // Phase 1: Normal fireworks
                 const interval = setInterval(() => { rockets.push(new Rocket()); }, 450);
+                
                 setTimeout(() => {
                     clearInterval(interval);
+                    // Phase 2: GRAND FINALE (Boom more!)
                     for(let i=0; i<45; i++) { 
-                        setTimeout(() => { rockets.push(new Rocket(true)); }, i * 120); 
+                        setTimeout(() => {
+                            rockets.push(new Rocket(true)); 
+                        }, i * 120); 
                     }
+                    // Transition to reveal
                     setTimeout(() => this.revealCard(), 4500);
                 }, SETTINGS.fireworks.launchDuration);
             },
             revealCard: function() {
-                gsap.to("#card", { autoAlpha: 1, duration: 2.5 });
+                const music = document.getElementById('bg-music');
+                gsap.to(music, { volume: SETTINGS.audio.musicVolume, duration: 5 }); 
+                gsap.to("#card", { autoAlpha: 1, duration: 2.5, ease: "power2.inOut" });
                 gsap.to("#txt1", { opacity: 1, y: 0, duration: 2, delay: 0.5 });
                 gsap.to("#txt2", { opacity: 1, y: 0, duration: 2, delay: 1.5 });
                 gsap.to("#txt3", { opacity: 1, y: 0, duration: 2, delay: 2.5 });
-                setInterval(() => { if (Math.random() > 0.65) rockets.push(new Rocket(false)); }, 1200);
+
+                // Phase 3: Normal background fireworks (Elegant ambiance)
+                setInterval(() => {
+                    if (Math.random() > 0.65) {
+                        rockets.push(new Rocket(false));
+                    }
+                }, 1200);
             }
         };
 
-        window.onload = () => { 
-            document.documentElement.style.setProperty('--bg-gold-metallic', SETTINGS.theme.goldDark);
-            document.documentElement.style.setProperty('--bg-gold-pale', SETTINGS.theme.goldLight);
-            animate(); 
-        };
+        window.onload = () => { applyTheme(); animate(); };
     </script>
 </body>
 </html>
