@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/1.mp3",
+      "source": "/auld-lang-syne.mp3",
       "headers": [
         {
           "key": "Cache-Control",
